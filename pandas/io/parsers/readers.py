@@ -2,6 +2,9 @@
 Module contains tools for processing files into DataFrames or other objects
 
 GH#48849 provides a convenient way of deprecating keyword arguments
+
+该模块包含将文件处理为DataFrame或其他对象的工具函数
+主要提供read_csv、read_table、read_fwf等文件读取功能
 """
 
 from __future__ import annotations
@@ -774,6 +777,7 @@ def read_csv(
         % "filepath_or_buffer",
     )
 )
+# 读取CSV文件的主要函数，支持多种参数配置
 @set_module("pandas")
 def read_csv(
     filepath_or_buffer: FilePath | ReadCsvBuffer[bytes] | ReadCsvBuffer[str],
@@ -910,6 +914,7 @@ def read_table(
         % "filepath_or_buffer",
     )
 )
+# 读取表格文件的函数，类似read_csv但默认分隔符为制表符
 @set_module("pandas")
 def read_table(
     filepath_or_buffer: FilePath | ReadCsvBuffer[bytes] | ReadCsvBuffer[str],
@@ -1028,6 +1033,7 @@ def read_fwf(
 ) -> DataFrame: ...
 
 
+# 读取固定宽度格式文件的函数
 @set_module("pandas")
 def read_fwf(
     filepath_or_buffer: FilePath | ReadCsvBuffer[bytes] | ReadCsvBuffer[str],

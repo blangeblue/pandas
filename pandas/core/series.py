@@ -230,6 +230,7 @@ axis : int or str, optional
 
 # error: Cannot override final attribute "ndim" (previously declared in base
 # class "NDFrame")
+# Series类：pandas的核心一维数据结构，带有标签的数组
 # error: Cannot override final attribute "size" (previously declared in base
 # class "NDFrame")
 # definition in base class "NDFrame"
@@ -366,6 +367,7 @@ class Series(base.IndexOpsMixin, NDFrame):  # type: ignore[misc]
     # ----------------------------------------------------------------------
     # Constructors
 
+    # Series构造函数：初始化一维数据结构
     def __init__(
         self,
         data=None,
@@ -1963,6 +1965,7 @@ class Series(base.IndexOpsMixin, NDFrame):  # type: ignore[misc]
         """
         )
     )
+    # Series的分组操作，用于聚合和变换数据
     @Appender(_shared_docs["groupby"] % _shared_doc_kwargs)
     def groupby(
         self,
@@ -1996,6 +1999,7 @@ class Series(base.IndexOpsMixin, NDFrame):  # type: ignore[misc]
     # Statistics, overridden ndarray methods
 
     # TODO: integrate bottleneck
+    # 计算Series中非空值的数量
     def count(self) -> int:
         """
         Return number of non-NA/null observations in the Series.
@@ -2087,6 +2091,7 @@ class Series(base.IndexOpsMixin, NDFrame):  # type: ignore[misc]
             dtype=self.dtype,
         ).__finalize__(self, method="mode")
 
+    # 返回Series中的唯一值
     def unique(self) -> ArrayLike:
         """
         Return unique values of Series object.

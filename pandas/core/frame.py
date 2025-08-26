@@ -510,6 +510,7 @@ ValueError: columns overlap but no suffix specified:
 # DataFrame class
 
 
+# DataFrame类：pandas的核心二维数据结构
 @set_module("pandas")
 class DataFrame(NDFrame, OpsMixin):
     """
@@ -699,6 +700,7 @@ class DataFrame(NDFrame, OpsMixin):
     # ----------------------------------------------------------------------
     # Constructors
 
+    # DataFrame构造函数：初始化二维数据结构
     def __init__(
         self,
         data=None,
@@ -1467,11 +1469,13 @@ class DataFrame(NDFrame, OpsMixin):
         Name: population, dtype: int64
         """
 
+    # 遍历DataFrame的列，返回(列名, Series)元组
     @Appender(_shared_docs["items"])
     def items(self) -> Iterable[tuple[Hashable, Series]]:
         for i, k in enumerate(self.columns):
             yield k, self._ixs(i, axis=1)
 
+    # 按行遍历DataFrame，返回(索引, Series)元组
     def iterrows(self) -> Iterable[tuple[Hashable, Series]]:
         """
         Iterate over DataFrame rows as (index, Series) pairs.

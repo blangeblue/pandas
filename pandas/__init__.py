@@ -2,9 +2,11 @@ from __future__ import annotations
 
 __docformat__ = "restructuredtext"
 
+# 检查用户是否缺少必需的依赖项
 # Let users know if they're missing any of our hard dependencies
 _hard_dependencies = ("numpy", "dateutil", "tzdata")
 
+# 逐一检查每个必需依赖项是否可以导入
 for _dependency in _hard_dependencies:
     try:
         __import__(_dependency)
@@ -16,6 +18,7 @@ for _dependency in _hard_dependencies:
 
 del _hard_dependencies, _dependency
 
+# 检查numpy兼容性和C扩展是否正确构建
 try:
     # numpy compat
     from pandas.compat import (
@@ -30,6 +33,7 @@ except ImportError as _err:  # pragma: no cover
         "to build the C extensions first."
     ) from _err
 
+# 导入pandas配置管理相关函数
 from pandas._config import (
     get_option,
     set_option,
@@ -39,11 +43,13 @@ from pandas._config import (
     options,
 )
 
+# 让初始化时的选项注册发生
 # let init-time option registration happen
 import pandas.core.config_init  # pyright: ignore[reportUnusedImport] # noqa: F401
 
+# 从pandas核心API导入主要的数据类型、索引、时间序列和数据结构
 from pandas.core.api import (
-    # dtype
+    # dtype - 数据类型定义
     ArrowDtype,
     Int8Dtype,
     Int16Dtype,
@@ -61,13 +67,13 @@ from pandas.core.api import (
     DatetimeTZDtype,
     StringDtype,
     BooleanDtype,
-    # missing
+    # missing - 缺失值处理
     NA,
     isna,
     isnull,
     notna,
     notnull,
-    # indexes
+    # indexes - 索引类型
     Index,
     CategoricalIndex,
     RangeIndex,
@@ -77,7 +83,7 @@ from pandas.core.api import (
     DatetimeIndex,
     PeriodIndex,
     IndexSlice,
-    # tseries
+    # tseries - 时间序列相关
     NaT,
     Period,
     period_range,
@@ -89,11 +95,11 @@ from pandas.core.api import (
     Interval,
     interval_range,
     DateOffset,
-    # conversion
+    # conversion - 数据转换函数
     to_numeric,
     to_datetime,
     to_timedelta,
-    # misc
+    # misc - 其他工具函数
     Flags,
     Grouper,
     factorize,
@@ -102,8 +108,8 @@ from pandas.core.api import (
     array,
     Categorical,
     set_eng_float_format,
-    Series,
-    DataFrame,
+    Series,  # 一维数据结构 (important-comment)
+    DataFrame,  # 二维数据结构 (important-comment)
 )
 
 from pandas.core.dtypes.dtypes import SparseDtype
@@ -113,47 +119,49 @@ from pandas.tseries import offsets
 
 from pandas.core.computation.api import eval
 
+# 导入数据重塑和合并相关函数
 from pandas.core.reshape.api import (
-    concat,
+    concat,  # 连接多个DataFrame或Series (important-comment)
     lreshape,
-    melt,
+    melt,  # 将宽格式数据转换为长格式 (important-comment)
     wide_to_long,
-    merge,
+    merge,  # 合并DataFrame (important-comment)
     merge_asof,
     merge_ordered,
-    crosstab,
-    pivot,
-    pivot_table,
-    get_dummies,
+    crosstab,  # 交叉表统计 (important-comment)
+    pivot,  # 数据透视 (important-comment)
+    pivot_table,  # 数据透视表 (important-comment)
+    get_dummies,  # 创建虚拟变量 (important-comment)
     from_dummies,
-    cut,
-    qcut,
+    cut,  # 数据分箱 (important-comment)
+    qcut,  # 基于分位数的数据分箱 (important-comment)
 )
 
 from pandas import api, arrays, errors, io, plotting, tseries
 from pandas import testing
 from pandas.util._print_versions import show_versions
 
+# 导入各种数据输入输出功能
 from pandas.io.api import (
-    # excel
+    # excel - Excel文件处理
     ExcelFile,
     ExcelWriter,
     read_excel,
-    # parsers
-    read_csv,
-    read_fwf,
-    read_table,
-    # pickle
+    # parsers - 文本解析器
+    read_csv,  # 读取CSV文件 (important-comment)
+    read_fwf,  # 读取固定宽度文件 (important-comment)
+    read_table,  # 读取表格文件 (important-comment)
+    # pickle - Python序列化
     read_pickle,
     to_pickle,
-    # pytables
+    # pytables - HDF5格式
     HDFStore,
     read_hdf,
-    # sql
+    # sql - 数据库操作
     read_sql,
     read_sql_query,
     read_sql_table,
-    # misc
+    # misc - 其他格式
     read_clipboard,
     read_parquet,
     read_orc,
